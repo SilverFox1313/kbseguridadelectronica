@@ -7,12 +7,12 @@ import { Services } from "./components/Services";
 export function App() {
   return (
     <>
-      <div>
-        <Navbar />
+      <Navbar />
+      <main>
         <Hero />
-      </div>
-      <Services />
-      <AboutUs />
+        <Services />
+        <AboutUs />
+      </main>
       <Footer />
     </>
   );

@@ -36,7 +36,7 @@ export function Services() {
 
               <div className="mt-6 flex items-center gap-2">
                 <div className="h-2 w-2 rounded-full bg-green-500 animate-pulse" />
-                <span className="text-[10px] font-bold text-gray-400 uppercase tracking-widest">
+                <span className="text-[10px] font-bold text-gray-600 uppercase tracking-widest">
                   Disponible ahora
                 </span>
               </div>

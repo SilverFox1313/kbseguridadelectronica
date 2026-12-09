@@ -7,9 +7,9 @@ export function AboutUs() {
   const [modalIndex, setModalIndex] = useState<number | null>(null);
 
   return (
-    <div id="us">
+    <section id="us">
       <h2 className="text-3xl text-center font-black text-gray-900 leading-tight uppercase italic my-8 tracking-wider">
-        QUIENES SOMOS?
+        ¿QUIÉNES SOMOS?
       </h2>
       <div className="max-w-[1100px] mx-auto sm:px-0 px-4">
         <div className="mb-4">
@@ -38,6 +38,6 @@ export function AboutUs() {
           </div>
         </div>
       </div>
-    </div>
+    </section>
   );
 }

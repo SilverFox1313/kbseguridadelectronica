@@ -21,6 +21,7 @@ export function Hero() {
             <a
               href="https://wa.me/18098501333"
               target="_blank"
+              rel="noopener noreferrer"
               className="inline-flex items-center gap-2 bg-gradient-to-r from-green-700 via-green-600 to-green-400 rounded-md text-white font-bold py-2 px-4 hover:scale-105 transition-transform duration-200 hover:shadow-[0_4px_20px_rgba(16,185,129,0.7)]"
             >
               <img src="/img/ws.png" alt="WhatsApp" className="h-6 w-6" />
@@ -29,6 +30,7 @@ export function Hero() {
             <a
               href="https://www.instagram.com/kbseguridadelectronica?utm_source=qr&igsh=Y2JuaTl4c3p0dWt6"
               target="_blank"
+              rel="noopener noreferrer"
               className="inline-flex items-center gap-2 bg-gradient-to-r from-pink-500 via-red-500 to-yellow-500 text-white font-semibold px-3 py-2 rounded-md shadow-lg transition-transform duration-300 hover:scale-105 hover:shadow-[0_4px_20px_rgba(255,115,0,0.7)]"
             >
               <img src="/img/inst_white.png" alt="Instagram" className="w-6 h-6" />
@@ -38,9 +40,11 @@ export function Hero() {
         </div>
         <div className="sm:w-2/5 w-full flex justify-end sm:mt-0 mt-8">
           <video
-            src="/img/intro.mp4"
+            src="/img/vid9.mp4"
             controls
-            className="w-96 shadow-[0_8px_30px_rgba(255,115,0,0.7)] rounded-lg"
+            preload="metadata"
+            playsInline
+            className="w-full max-w-md shadow-[0_8px_30px_rgba(255,115,0,0.7)] rounded-lg"
           />
         </div>
       </div>
