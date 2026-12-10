@@ -68,11 +68,11 @@ export function Navbar() {
       aria-label="Navegación principal"
       className="fixed bottom-0 inset-x-0 z-50 w-full bg-transparent text-white md:static md:bg-gradient-to-r md:from-indigo-800 md:via-blue-700 md:to-blue-600"
     >
-      <div className="max-w-[1100px] w-full mx-auto flex justify-between items-center md:px-0">
+      <div className="max-w-[1100px] w-full mx-auto flex justify-between items-center md:px-0 md:pt-3">
         <img
           src="/img/logo.gif"
           alt="KB Seguridad Electrónica"
-          className="hidden md:block h-16 w-16 rounded-lg"
+          className="hidden md:block h-16 w-auto shrink-0 object-contain rounded-lg"
         />
         <MobileNav activeHash={activeHash} onSelect={handleSelect} />
       </div>
