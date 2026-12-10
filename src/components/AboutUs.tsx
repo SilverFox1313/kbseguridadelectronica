@@ -8,7 +8,7 @@ export function AboutUs() {
 
   return (
     <section id="us">
-      <h2 className="text-3xl text-center font-black text-gray-900 leading-tight uppercase italic my-8 tracking-wider">
+      <h2 className="text-3xl text-center font-black text-gray-900 leading-tight uppercase italic mt-8 mb-3 sm:mb-4 tracking-wider">
         ¿QUIÉNES SOMOS?
       </h2>
       <div className="max-w-[1100px] mx-auto sm:px-0 px-4">

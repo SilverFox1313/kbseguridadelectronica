@@ -17,19 +17,19 @@ function getWrappedIndex(index: number, length: number): number {
 function getCoverflowClasses(offset: number): string {
   switch (offset) {
     case 0:
-      return "z-30 translate-x-0 scale-100 opacity-100 brightness-100 shadow-2xl border-gray-900";
+      return "z-30 translate-x-0 scale-100 opacity-100 brightness-100 shadow-sm border-gray-900";
     case -1:
-      return "z-20 -translate-x-5 md:-translate-x-[40%] lg:-translate-x-[45%] scale-[0.92] md:scale-[0.84] opacity-55 md:opacity-85 brightness-90 shadow-lg border-gray-800";
+      return "z-20 -translate-x-[18%] md:-translate-x-[40%] lg:-translate-x-[45%] scale-[0.86] md:scale-[0.84] opacity-80 md:opacity-85 brightness-90 border-gray-800";
     case 1:
-      return "z-20 translate-x-5 md:translate-x-[40%] lg:translate-x-[45%] scale-[0.92] md:scale-[0.84] opacity-55 md:opacity-85 brightness-90 shadow-lg border-gray-800";
+      return "z-20 translate-x-[18%] md:translate-x-[40%] lg:translate-x-[45%] scale-[0.86] md:scale-[0.84] opacity-80 md:opacity-85 brightness-90 border-gray-800";
     case -2:
-      return "z-10 -translate-x-8 md:-translate-x-[56%] lg:-translate-x-[68%] scale-[0.82] md:scale-[0.68] opacity-0 md:opacity-60 brightness-75 shadow-md border-gray-700 pointer-events-none md:pointer-events-auto";
+      return "z-10 -translate-x-[26%] md:-translate-x-[56%] lg:-translate-x-[68%] scale-[0.74] md:scale-[0.68] opacity-0 md:opacity-60 brightness-75 border-gray-700 pointer-events-none md:pointer-events-auto";
     case 2:
-      return "z-10 translate-x-8 md:translate-x-[56%] lg:translate-x-[68%] scale-[0.82] md:scale-[0.68] opacity-0 md:opacity-60 brightness-75 shadow-md border-gray-700 pointer-events-none md:pointer-events-auto";
+      return "z-10 translate-x-[26%] md:translate-x-[56%] lg:translate-x-[68%] scale-[0.74] md:scale-[0.68] opacity-0 md:opacity-60 brightness-75 border-gray-700 pointer-events-none md:pointer-events-auto";
     case -3:
-      return "z-0 -translate-x-10 md:-translate-x-[72%] lg:-translate-x-[84%] scale-[0.6] opacity-0 pointer-events-none border-gray-700";
+      return "z-0 -translate-x-[32%] md:-translate-x-[72%] lg:-translate-x-[84%] scale-[0.6] opacity-0 pointer-events-none border-gray-700";
     default:
-      return "z-0 translate-x-10 md:translate-x-[72%] lg:translate-x-[84%] scale-[0.6] opacity-0 pointer-events-none border-gray-700";
+      return "z-0 translate-x-[32%] md:translate-x-[72%] lg:translate-x-[84%] scale-[0.6] opacity-0 pointer-events-none border-gray-700";
   }
 }
 
@@ -111,7 +111,7 @@ export function GalleryCarousel({ items, onOpenModal }: GalleryCarouselProps) {
 
   return (
     <div
-      className="w-full overflow-x-hidden py-3 sm:py-5"
+      className="w-full overflow-x-hidden pt-0 pb-2 sm:py-3"
       onKeyDown={handleKeyDown}
       role="region"
       aria-roledescription="carrusel"
@@ -122,9 +122,9 @@ export function GalleryCarousel({ items, onOpenModal }: GalleryCarouselProps) {
         onTouchStart={handleTouchStart}
         onTouchEnd={handleTouchEnd}
         onTouchCancel={handleTouchCancel}
-        className="relative mx-auto w-full px-4 sm:px-6 py-4"
+        className="relative mx-auto w-full px-0 sm:px-6 pt-1 pb-3 sm:py-3"
       >
-        <div className="relative mx-auto w-[86%] sm:w-[76%] md:w-[54%] lg:w-[48%] max-w-[540px] aspect-[4/3] sm:aspect-[16/10]">
+        <div className="relative mx-auto w-[74%] sm:w-[70%] md:w-[54%] lg:w-[48%] max-w-[540px] aspect-[4/3] sm:aspect-[16/10]">
           {COVERFLOW_OFFSETS.map((offset) => {
             const itemIndex = getWrappedIndex(currentIndex + offset, total);
             const item = items[itemIndex];
