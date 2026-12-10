@@ -1,5 +1,5 @@
-import { useCallback, useEffect, useRef, useState } from "react";
-import type { TouchEvent } from "react";
+import { useRef, useState } from "react";
+import type { KeyboardEvent, TouchEvent } from "react";
 import type { GalleryItem } from "../data/gallery";
 
 interface GalleryCarouselProps {
@@ -7,57 +7,47 @@ interface GalleryCarouselProps {
   onOpenModal: (index: number) => void;
 }
 
-const SLIDE_GAP_PX = 16;
+const COVERFLOW_OFFSETS = [-3, -2, -1, 0, 1, 2, 3] as const;
+const MAX_DOTS = 5;
+
+function getWrappedIndex(index: number, length: number): number {
+  return ((index % length) + length) % length;
+}
+
+function getCoverflowClasses(offset: number): string {
+  switch (offset) {
+    case 0:
+      return "z-30 translate-x-0 scale-100 opacity-100 brightness-100 shadow-2xl border-gray-900";
+    case -1:
+      return "z-20 -translate-x-5 md:-translate-x-[40%] lg:-translate-x-[45%] scale-[0.92] md:scale-[0.84] opacity-55 md:opacity-85 brightness-90 shadow-lg border-gray-800";
+    case 1:
+      return "z-20 translate-x-5 md:translate-x-[40%] lg:translate-x-[45%] scale-[0.92] md:scale-[0.84] opacity-55 md:opacity-85 brightness-90 shadow-lg border-gray-800";
+    case -2:
+      return "z-10 -translate-x-8 md:-translate-x-[56%] lg:-translate-x-[68%] scale-[0.82] md:scale-[0.68] opacity-0 md:opacity-60 brightness-75 shadow-md border-gray-700 pointer-events-none md:pointer-events-auto";
+    case 2:
+      return "z-10 translate-x-8 md:translate-x-[56%] lg:translate-x-[68%] scale-[0.82] md:scale-[0.68] opacity-0 md:opacity-60 brightness-75 shadow-md border-gray-700 pointer-events-none md:pointer-events-auto";
+    case -3:
+      return "z-0 -translate-x-10 md:-translate-x-[72%] lg:-translate-x-[84%] scale-[0.6] opacity-0 pointer-events-none border-gray-700";
+    default:
+      return "z-0 translate-x-10 md:translate-x-[72%] lg:translate-x-[84%] scale-[0.6] opacity-0 pointer-events-none border-gray-700";
+  }
+}
 
 export function GalleryCarousel({ items, onOpenModal }: GalleryCarouselProps) {
   const [currentIndex, setCurrentIndex] = useState(0);
-  const [maxIndex, setMaxIndex] = useState(Math.max(0, items.length - 1));
-  const carouselRef = useRef<HTMLDivElement>(null);
   const touchStartXRef = useRef<number | null>(null);
   const touchStartYRef = useRef<number>(0);
   const suppressClickUntilRef = useRef<number>(0);
 
-  const computeBoundsAndTransform = useCallback(() => {
-    const carousel = carouselRef.current;
-    const viewport = carousel?.parentElement;
-    if (!carousel || !viewport || carousel.children.length === 0) return;
-
-    const firstSlide = carousel.children[0] as HTMLElement;
-    const slideStep = firstSlide.offsetWidth + SLIDE_GAP_PX;
-    if (slideStep <= SLIDE_GAP_PX) return;
-
-    const visibleSlides = Math.max(
-      1,
-      Math.floor((viewport.clientWidth + SLIDE_GAP_PX) / slideStep),
-    );
-    const nextMaxIndex = Math.max(0, items.length - visibleSlides);
-    setMaxIndex(nextMaxIndex);
-
-    const clampedIndex = Math.min(currentIndex, nextMaxIndex);
-    if (clampedIndex !== currentIndex) {
-      setCurrentIndex(clampedIndex);
-    }
-
-    const maxTranslate = Math.max(0, carousel.scrollWidth - viewport.clientWidth);
-    const targetTranslate = Math.min(clampedIndex * slideStep, maxTranslate);
-    carousel.style.transform = `translateX(-${targetTranslate}px)`;
-  }, [currentIndex, items.length]);
-
-  useEffect(() => {
-    computeBoundsAndTransform();
-  }, [computeBoundsAndTransform]);
-
-  useEffect(() => {
-    window.addEventListener("resize", computeBoundsAndTransform);
-    return () => window.removeEventListener("resize", computeBoundsAndTransform);
-  }, [computeBoundsAndTransform]);
+  const total = items.length;
+  if (total === 0) return null;
 
   const nextSlide = () => {
-    setCurrentIndex((prev) => Math.min(prev + 1, maxIndex));
+    setCurrentIndex((prev) => getWrappedIndex(prev + 1, total));
   };
 
   const prevSlide = () => {
-    setCurrentIndex((prev) => Math.max(prev - 1, 0));
+    setCurrentIndex((prev) => getWrappedIndex(prev - 1, total));
   };
 
   const handleTouchStart = (event: TouchEvent<HTMLDivElement>) => {
@@ -91,72 +81,114 @@ export function GalleryCarousel({ items, onOpenModal }: GalleryCarouselProps) {
     touchStartXRef.current = null;
   };
 
-  const handleItemClick = (index: number) => {
+  const handleCardClick = (itemIndex: number, offset: number) => {
     if (Date.now() < suppressClickUntilRef.current) {
       suppressClickUntilRef.current = 0;
       return;
     }
 
-    onOpenModal(index);
+    if (offset === 0) {
+      onOpenModal(itemIndex);
+    } else {
+      setCurrentIndex(itemIndex);
+    }
   };
 
+  const handleKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
+    if (event.key === "ArrowLeft") {
+      prevSlide();
+    } else if (event.key === "ArrowRight") {
+      nextSlide();
+    }
+  };
+
+  const visibleDotCount = Math.min(MAX_DOTS, total);
+  const halfWindow = Math.floor(visibleDotCount / 2);
+  let dotStart = currentIndex - halfWindow;
+  if (dotStart < 0) dotStart = 0;
+  if (dotStart + visibleDotCount > total) dotStart = total - visibleDotCount;
+  const visibleDots = Array.from({ length: visibleDotCount }, (_, i) => dotStart + i);
+
   return (
-    <div className="relative w-full overflow-hidden">
+    <div
+      className="w-full overflow-x-hidden py-3 sm:py-5"
+      onKeyDown={handleKeyDown}
+      role="region"
+      aria-roledescription="carrusel"
+      aria-label="Galería de proyectos de KB Seguridad Electrónica"
+    >
       <div
         id="carousel"
-        ref={carouselRef}
         onTouchStart={handleTouchStart}
         onTouchEnd={handleTouchEnd}
         onTouchCancel={handleTouchCancel}
-        className="flex gap-4 transition-transform duration-500 ease-in-out"
+        className="relative mx-auto w-full px-4 sm:px-6 py-4"
       >
-        {items.map((item, index) => (
-          <button
-            key={item.src}
-            type="button"
-            onClick={() => handleItemClick(index)}
-            aria-label={`Ampliar ${item.alt}`}
-            className="shrink-0 w-full sm:w-[calc((100%-1rem)/2)] md:w-[calc((100%-2rem)/3)] lg:w-[calc((100%-3rem)/4)] h-40 rounded overflow-hidden cursor-pointer p-0 border-0 bg-transparent focus:outline-none focus:ring-2 focus:ring-orange-500"
-          >
-            {item.type === "video" ? (
-              <video
-                src={item.src}
-                preload="metadata"
-                muted
-                playsInline
-                className="w-full h-full object-cover"
-              />
-            ) : (
-              <img
-                src={item.src}
-                alt={item.alt}
-                loading="lazy"
-                decoding="async"
-                className="w-full h-full object-cover"
-              />
-            )}
-          </button>
-        ))}
-      </div>
+        <div className="relative mx-auto w-[86%] sm:w-[76%] md:w-[54%] lg:w-[48%] max-w-[540px] aspect-[4/3] sm:aspect-[16/10]">
+          {COVERFLOW_OFFSETS.map((offset) => {
+            const itemIndex = getWrappedIndex(currentIndex + offset, total);
+            const item = items[itemIndex];
+            const isCenter = offset === 0;
 
-      <button
-        type="button"
-        aria-label="Anterior"
-        onClick={prevSlide}
-        disabled={currentIndex === 0}
-        className="absolute left-0 top-1/2 transform -translate-y-1/2 bg-black rounded-full shadow w-8 h-8 text-white disabled:opacity-40"
-      >
-        ←
-      </button>
-      <button
-        type="button"
-        aria-label="Siguiente"
-        onClick={nextSlide}
-        disabled={currentIndex >= maxIndex}
-        className="absolute right-0 top-1/2 transform -translate-y-1/2 bg-black rounded-full shadow w-8 h-8 text-white disabled:opacity-40"
-      >
-        →
-      </button>
+            return (
+              <button
+                key={item.src}
+                type="button"
+                tabIndex={isCenter ? 0 : -1}
+                aria-hidden={Math.abs(offset) > 2 ? true : undefined}
+                aria-label={isCenter ? `Ampliar ${item.alt}` : `Centrar ${item.alt}`}
+                onClick={() => handleCardClick(itemIndex, offset)}
+                className={`group absolute inset-0 w-full h-full rounded-2xl overflow-hidden border-2 bg-gray-950 p-0 cursor-pointer transition-all duration-300 ease-out focus:outline-none focus:ring-2 focus:ring-orange-500 focus:ring-offset-2 ${getCoverflowClasses(
+                  offset,
+                )}`}
+              >
+                {item.type === "video" ? (
+                  <video
+                    src={item.src}
+                    preload="metadata"
+                    muted
+                    playsInline
+                    className={`w-full h-full object-cover transition-transform duration-300 ${
+                      isCenter ? "group-hover:scale-[1.03]" : ""
+                    }`}
+                  />
+                ) : (
+                  <img
+                    src={item.src}
+                    alt={item.alt}
+                    loading="lazy"
+                    decoding="async"
+                    className={`w-full h-full object-cover transition-transform duration-300 ${
+                      isCenter ? "group-hover:scale-[1.03]" : ""
+                    }`}
+                  />
+                )}
+              </button>
+            );
+          })}
+
+          <div
+            className="absolute bottom-3 left-1/2 -translate-x-1/2 z-40 flex items-center gap-2 rounded-full bg-white/95 px-3 py-1.5 shadow-md border border-black/10"
+            aria-label="Indicadores de diapositiva"
+          >
+            {visibleDots.map((dotIndex) => {
+              const isActive = dotIndex === currentIndex;
+              return (
+                <button
+                  key={dotIndex}
+                  type="button"
+                  aria-label={`Ir a la diapositiva ${dotIndex + 1} de ${total}`}
+                  aria-current={isActive ? "true" : undefined}
+                  onClick={() => setCurrentIndex(dotIndex)}
+                  className={`h-2.5 rounded-full transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-orange-500 ${
+                    isActive ? "w-6 bg-orange-500" : "w-2.5 bg-gray-300 hover:bg-gray-500"
+                  }`}
+                />
+              );
+            })}
+          </div>
+        </div>
+      </div>
     </div>
   );
 }
