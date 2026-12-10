@@ -1,3 +1,4 @@
+import { Mail, MapPin, Phone } from "lucide-react";
 import { socialLinks } from "../data/social";
 
 export function Footer() {
@@ -15,37 +16,45 @@ export function Footer() {
           </span>
           <div>
             <ul className="flex gap-3 justify-center sm:justify-start mt-2">
-              {socialLinks.map(({ name, img, link }) => (
+              {socialLinks.map(({ name, icon: Icon, bgClass, link }) => (
                 <li key={link}>
                   <a
                     href={link}
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={`Visitar ${name} de KB Seguridad Electrónica`}
+                    className={`inline-flex h-11 w-11 items-center justify-center rounded-xl text-white shadow-sm transition-transform duration-200 hover:scale-110 focus:outline-none focus-visible:ring-2 focus-visible:ring-orange-400 ${bgClass}`}
                   >
-                    <img
-                      src={img}
-                      alt=""
-                      className="w-12 h-12 hover:scale-110 transition-transform"
-                    />
+                    <Icon className="h-5 w-5" aria-hidden="true" />
                   </a>
                 </li>
               ))}
             </ul>
           </div>
-          <p className="text-center sm:text-left text-lg mt-1">
-            📩 kbseguridadelectronica@gmail.com
+          <p className="flex items-center justify-center sm:justify-start gap-2 text-lg mt-2">
+            <Mail className="h-5 w-5 shrink-0 text-orange-400" strokeWidth={2} aria-hidden="true" />
+            <span>kbseguridadelectronica@gmail.com</span>
           </p>
-          <p className="text-center sm:text-left text-lg mt-1">☎️ 809-222-6014</p>
+          <p className="flex items-center justify-center sm:justify-start gap-2 text-lg mt-1">
+            <Phone className="h-5 w-5 shrink-0 text-orange-400" strokeWidth={2} aria-hidden="true" />
+            <span>809-222-6014</span>
+          </p>
         </div>
 
         <div className="sm:mt-0 mt-3">
           <span className="font-bold text-center sm:text-left block bg-gradient-to-r from-orange-500 to-orange-300 bg-clip-text text-transparent">
             Ubicación
           </span>
-          <p className="text-center text-sm sm:text-left block mt-2">
-            Santo Domingo Oeste, Manoguayabo, Hato Nuevo, Distrito Nacional, República Dominicana
-            11003
+          <p className="flex items-start justify-center sm:justify-start gap-2 text-center text-sm sm:text-left mt-2">
+            <MapPin
+              className="h-4 w-4 shrink-0 text-orange-400 mt-0.5"
+              strokeWidth={2}
+              aria-hidden="true"
+            />
+            <span>
+              Santo Domingo Oeste, Manoguayabo, Hato Nuevo, Distrito Nacional, República Dominicana
+              11003
+            </span>
           </p>
         </div>
       </div>

@@ -1,5 +1,6 @@
 import { useRef, useState } from "react";
 import type { KeyboardEvent, TouchEvent } from "react";
+import { Play } from "lucide-react";
 import type { GalleryItem } from "../data/gallery";
 
 interface GalleryCarouselProps {
@@ -143,15 +144,23 @@ export function GalleryCarousel({ items, onOpenModal }: GalleryCarouselProps) {
                 )}`}
               >
                 {item.type === "video" ? (
-                  <video
-                    src={item.src}
-                    preload="metadata"
-                    muted
-                    playsInline
-                    className={`w-full h-full object-cover transition-transform duration-300 ${
-                      isCenter ? "group-hover:scale-[1.03]" : ""
-                    }`}
-                  />
+                  <>
+                    <video
+                      src={item.src}
+                      preload="metadata"
+                      muted
+                      playsInline
+                      className={`w-full h-full object-cover transition-transform duration-300 ${
+                        isCenter ? "group-hover:scale-[1.03]" : ""
+                      }`}
+                    />
+                    <span
+                      aria-hidden="true"
+                      className="pointer-events-none absolute top-2.5 right-2.5 inline-flex h-7 w-7 items-center justify-center rounded-full bg-black/65 text-white shadow-sm"
+                    >
+                      <Play className="h-3.5 w-3.5 fill-white ml-0.5" aria-hidden="true" />
+                    </span>
+                  </>
                 ) : (
                   <img
                     src={item.src}

@@ -1,8 +1,11 @@
+import type { LucideIcon } from "lucide-react";
+import { CircleHelp, Cog, Home, Phone } from "lucide-react";
+
 export interface NavItem {
   href: string;
   label: string;
   mobileLabel: string;
-  icon: string;
+  icon: LucideIcon;
 }
 
 export const navItems: NavItem[] = [
@@ -10,24 +13,24 @@ export const navItems: NavItem[] = [
     href: "#home",
     label: "Inicio",
     mobileLabel: "Inicio",
-    icon: "/img/home.png",
+    icon: Home,
   },
   {
     href: "#services",
     label: "Servicios",
     mobileLabel: "Servicios",
-    icon: "/img/engine.png",
+    icon: Cog,
   },
   {
     href: "#us",
     label: "¿Quiénes somos?",
     mobileLabel: "Nosotros",
-    icon: "/img/question.png",
+    icon: CircleHelp,
   },
   {
     href: "#contact",
     label: "Contacto",
     mobileLabel: "Contacto",
-    icon: "/img/contact.png",
+    icon: Phone,
   },
 ];

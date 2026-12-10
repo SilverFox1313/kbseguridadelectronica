@@ -11,6 +11,7 @@ export function MobileNav({ activeHash, onSelect }: MobileNavProps) {
     navItems.findIndex((item) => item.href === activeHash),
   );
   const activeItem = navItems[activeIndex] ?? navItems[0];
+  const ActiveIcon = activeItem.icon;
   const notchCenterPercent = (activeIndex + 0.5) * (100 / navItems.length);
 
   return (
@@ -19,6 +20,7 @@ export function MobileNav({ activeHash, onSelect }: MobileNavProps) {
       <ul id="menu-desktop" className="hidden md:flex md:gap-6 w-auto items-center">
         {navItems.map((item) => {
           const isActive = item.href === activeHash;
+          const Icon = item.icon;
           return (
             <li key={item.href}>
               <a
@@ -29,7 +31,7 @@ export function MobileNav({ activeHash, onSelect }: MobileNavProps) {
                   isActive ? "text-orange-300" : "text-white"
                 }`}
               >
-                <img src={item.icon} alt="" className="w-5 h-5" />
+                <Icon className="h-5 w-5 shrink-0" strokeWidth={2} aria-hidden="true" />
                 <span>{item.label}</span>
               </a>
             </li>
@@ -104,11 +106,7 @@ export function MobileNav({ activeHash, onSelect }: MobileNavProps) {
           style={{ transform: `translateX(${activeIndex * 100}%)` }}
         >
           <span className="flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-br from-orange-400 via-orange-500 to-orange-600 shadow-[0_8px_20px_rgba(249,115,22,0.45)] ring-2 ring-white/25">
-            <img
-              src={activeItem.icon}
-              alt=""
-              className="h-7 w-7 object-contain brightness-0 invert"
-            />
+            <ActiveIcon className="h-7 w-7 text-white" strokeWidth={2.2} aria-hidden="true" />
           </span>
         </div>
 
@@ -116,6 +114,7 @@ export function MobileNav({ activeHash, onSelect }: MobileNavProps) {
         <ul id="menu" className="relative z-10 grid h-16 grid-cols-4 items-center">
           {navItems.map((item) => {
             const isActive = item.href === activeHash;
+            const Icon = item.icon;
             return (
               <li key={item.href} className="h-full">
                 <a
@@ -129,10 +128,10 @@ export function MobileNav({ activeHash, onSelect }: MobileNavProps) {
                     <span className="sr-only">{item.label}</span>
                   ) : (
                     <>
-                      <img
-                        src={item.icon}
-                        alt=""
-                        className="h-6 w-6 object-contain opacity-90 transition-transform duration-200"
+                      <Icon
+                        className="h-5 w-5 text-blue-100/90 transition-transform duration-200"
+                        strokeWidth={2}
+                        aria-hidden="true"
                       />
                       <span className="text-[10px] font-medium leading-none text-blue-100/90">
                         {item.mobileLabel}

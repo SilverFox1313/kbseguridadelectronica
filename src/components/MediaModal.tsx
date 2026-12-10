@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef } from "react";
 import type { MouseEvent, TouchEvent } from "react";
+import { X } from "lucide-react";
 import type { GalleryItem } from "../data/gallery";
 
 interface MediaModalProps {
@@ -111,9 +112,9 @@ export function MediaModal({ items, currentIndex, onClose, onNavigate }: MediaMo
         type="button"
         aria-label="Cerrar"
         onClick={handleClose}
-        className="absolute top-4 right-6 text-white text-3xl cursor-pointer bg-transparent border-0 leading-none"
+        className="absolute top-4 right-6 inline-flex h-10 w-10 items-center justify-center rounded-full bg-black/50 text-white cursor-pointer border-0 transition-colors hover:bg-orange-500 focus:outline-none focus:ring-2 focus:ring-orange-400"
       >
-        ×
+        <X className="h-6 w-6" strokeWidth={2.2} aria-hidden="true" />
       </button>
       {currentItem.type === "video" ? (
         <video
