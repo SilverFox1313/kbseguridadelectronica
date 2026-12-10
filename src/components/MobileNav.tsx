@@ -47,10 +47,10 @@ export function MobileNav({ activeHash, onSelect }: MobileNavProps) {
         {/* Sliding concave cutout backdrop (transparent above the curve) */}
         <div
           aria-hidden="true"
-          className="mobile-nav-notch-shadow pointer-events-none absolute inset-x-0 top-0 bottom-0 overflow-hidden rounded-t-2xl"
+          className="mobile-nav-notch-shadow pointer-events-none absolute inset-x-0 top-0 bottom-0 overflow-hidden rounded-t-xl"
         >
           <div
-            className="mobile-nav-motion relative h-16 w-full transition-transform duration-300 ease-out"
+            className="mobile-nav-motion absolute top-0 left-6 right-6 h-16 transition-transform duration-300 ease-out"
             style={{ transform: `translateX(${notchCenterPercent}%)` }}
           >
             <div
@@ -86,7 +86,7 @@ export function MobileNav({ activeHash, onSelect }: MobileNavProps) {
                   </linearGradient>
                 </defs>
                 <path
-                  d="M 0 0 L 14 0 C 28 0 36 6 44 15 C 52 24 60 27 70 27 C 80 27 88 24 96 15 C 104 6 112 0 126 0 L 140 0 L 140 64 L 0 64 Z"
+                  d="M 0 0 L 26 0 C 36 0 40 8 46 16 C 52 24 60 27 70 27 C 80 27 88 24 94 16 C 100 8 104 0 114 0 L 140 0 L 140 64 L 0 64 Z"
                   fill="url(#mobileNavNotchGrad)"
                 />
               </svg>
@@ -102,16 +102,20 @@ export function MobileNav({ activeHash, onSelect }: MobileNavProps) {
         {/* Floating active orange circle aligned with the concave notch */}
         <div
           aria-hidden="true"
-          className="mobile-nav-motion pointer-events-none absolute -top-[36px] left-0 z-20 flex w-1/4 justify-center transition-transform duration-300 ease-out"
-          style={{ transform: `translateX(${activeIndex * 100}%)` }}
+          className="pointer-events-none absolute -top-[36px] left-6 right-6 z-20"
         >
-          <span className="flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-br from-orange-400 via-orange-500 to-orange-600 shadow-[0_8px_20px_rgba(249,115,22,0.45)] ring-2 ring-white/25">
-            <ActiveIcon className="h-7 w-7 text-white" strokeWidth={2.2} aria-hidden="true" />
-          </span>
+          <div
+            className="mobile-nav-motion flex w-1/4 justify-center transition-transform duration-300 ease-out"
+            style={{ transform: `translateX(${activeIndex * 100}%)` }}
+          >
+            <span className="flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-br from-orange-400 via-orange-500 to-orange-600 shadow-[0_8px_20px_rgba(249,115,22,0.45)] ring-2 ring-white/25">
+              <ActiveIcon className="h-7 w-7 text-white" strokeWidth={2.2} aria-hidden="true" />
+            </span>
+          </div>
         </div>
 
         {/* Interactive 4-column grid */}
-        <ul id="menu" className="relative z-10 grid h-16 grid-cols-4 items-center">
+        <ul id="menu" className="relative z-10 grid h-16 grid-cols-4 items-center px-6">
           {navItems.map((item) => {
             const isActive = item.href === activeHash;
             const Icon = item.icon;
