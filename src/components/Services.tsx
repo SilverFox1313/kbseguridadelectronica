@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import { services } from "../data/services";
 
 export function Services() {
@@ -6,43 +7,86 @@ export function Services() {
       <h2 className="text-3xl text-center font-black text-gray-900 leading-tight uppercase italic my-8 tracking-wider">
         SERVICIOS
       </h2>
-      <div className="max-w-[1100px] mx-auto">
-        <div className="services grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 sm:gap-4 gap-8 sm:px-0 px-4">
-          {services.map((service) => {
+      <div className="max-w-6xl mx-auto px-4 sm:px-6">
+        <div className="services grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+          {services.map((service, index) => {
             const Icon = service.icon;
+            const numberLabel = String(index + 1).padStart(2, "0");
+
             return (
-              <div
-                key={service.title}
-                className="relative group bg-white border-2 border-gray-900 rounded-xl p-2 transition-all duration-300 hover:-translate-y-1 hover:shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] max-w-sm mx-4 sm:mx-0"
-              >
-                <div className="absolute -top-3 -right-3 bg-orange-500 text-white text-[10px] font-bold px-2 py-1 rounded border-2 border-gray-900 uppercase tracking-tighter shadow-sm">
-                  Nuevo
-                </div>
-
-                <div className="flex items-start gap-4">
-                  <div className="flex-shrink-0 w-14 h-14 border-2 border-gray-900 rounded-lg bg-orange-400 flex items-center justify-center shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] group-hover:bg-orange-300 transition-colors">
-                    <Icon className="h-7 w-7 text-gray-900" strokeWidth={2.2} aria-hidden="true" />
+              <Fragment key={service.title}>
+                {/* Vista móvil (< 768px): tarjeta estática alineada a la izquierda */}
+                <article className="md:hidden relative overflow-hidden w-full max-w-[325px] mx-auto h-auto min-h-[345px] bg-white border border-slate-100 rounded-xl px-7 pt-7 pb-9 shadow-[0_10px_30px_rgba(0,0,0,0.06)] flex flex-col items-start text-left">
+                  <div
+                    className="absolute -top-6 -right-6 w-24 h-24 rounded-full bg-gradient-to-br from-blue-600 to-indigo-700 flex items-end justify-start pl-6 pb-6 pointer-events-none select-none"
+                    aria-hidden="true"
+                  >
+                    <span className="text-white font-semibold text-lg leading-none tracking-wide tabular-nums">
+                      {numberLabel}
+                    </span>
                   </div>
 
-                  <div className="flex flex-col">
-                    <h3 className="sm:text-sm text-xl font-black text-gray-900 leading-tight mb-1 sm:mt-2 mt-0 uppercase italic">
-                      {service.title}
-                    </h3>
-                    <div className="h-1 w-12 bg-orange-500 mb-3 group-hover:w-full transition-all duration-500" />
+                  <div className="mb-5">
+                    <Icon
+                      className="h-11 w-11 text-blue-600"
+                      strokeWidth={1.75}
+                      aria-hidden="true"
+                    />
+                  </div>
+
+                  <h3 className="text-slate-900 font-bold text-xl leading-snug mb-3 text-left">
+                    {service.title}
+                  </h3>
+
+                  <div className="space-y-2.5 text-slate-500 text-sm leading-relaxed text-left">
+                    {service.mobileDesc.split("\n\n").map((paragraph) => (
+                      <p key={paragraph}>{paragraph}</p>
+                    ))}
+                  </div>
+                </article>
+
+                {/* Vista escritorio (md+): tarjeta vertical con flip en hover */}
+                <div className="hidden md:block flip-card-group flip-card-perspective w-full max-w-[310px] mx-auto lg:max-w-none h-[335px]">
+                  <div
+                    tabIndex={0}
+                    aria-label={`${service.title}: ${service.desc.replace(/\n\n/g, " ")}`}
+                    className="flip-card-inner rounded-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
+                  >
+                    {/* Cara frontal */}
+                    <article className="flip-card-face overflow-hidden bg-white border border-slate-100 rounded-xl p-6 sm:p-7 shadow-[0_10px_30px_rgba(0,0,0,0.06)] flex flex-col items-center justify-center text-center">
+                      <div
+                        className="absolute -top-6 -right-6 w-24 h-24 rounded-full bg-gradient-to-br from-blue-600 to-indigo-700 flex items-end justify-start pl-6 pb-6 pointer-events-none select-none"
+                        aria-hidden="true"
+                      >
+                        <span className="text-white font-semibold text-lg leading-none tracking-wide tabular-nums">
+                          {numberLabel}
+                        </span>
+                      </div>
+
+                      <div className="mb-5">
+                        <Icon
+                          className="h-12 w-12 text-blue-600"
+                          strokeWidth={1.75}
+                          aria-hidden="true"
+                        />
+                      </div>
+
+                      <h3 className="text-slate-900 font-bold text-lg xl:text-xl leading-snug">
+                        {service.title}
+                      </h3>
+                    </article>
+
+                    {/* Cara trasera */}
+                    <article className="flip-card-face flip-card-back overflow-hidden bg-white border border-blue-100 rounded-xl p-6 shadow-[0_14px_34px_rgba(30,58,138,0.14)] flex flex-col justify-start items-start text-left">
+                      <div className="space-y-3 text-slate-600 text-sm sm:text-[14.5px] leading-relaxed">
+                        {service.desc.split("\n\n").map((paragraph) => (
+                          <p key={paragraph}>{paragraph}</p>
+                        ))}
+                      </div>
+                    </article>
                   </div>
                 </div>
-
-                <p className="mt-4 text-gray-700 sm:text-sm text-lg font-medium leading-snug">
-                  {service.desc}
-                </p>
-
-                <div className="mt-6 flex items-center gap-2">
-                  <div className="h-2 w-2 rounded-full bg-green-500 animate-pulse" />
-                  <span className="text-[10px] font-bold text-gray-600 uppercase tracking-widest">
-                    Disponible ahora
-                  </span>
-                </div>
-              </div>
+              </Fragment>
             );
           })}
         </div>
