@@ -17,7 +17,7 @@ export function MobileNav({ activeHash, onSelect }: MobileNavProps) {
   return (
     <>
       {/* Desktop navigation */}
-      <ul id="menu-desktop" className="hidden md:flex md:gap-6 w-auto items-center">
+      <ul id="menu-desktop" className="hidden md:flex md:gap-6 w-auto items-center md:pt-2">
         {navItems.map((item) => {
           const isActive = item.href === activeHash;
           const Icon = item.icon;

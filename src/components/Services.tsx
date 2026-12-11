@@ -3,8 +3,8 @@ import { services } from "../data/services";
 
 export function Services() {
   return (
-    <section id="services">
-      <h2 className="text-3xl text-center font-black text-gray-900 leading-tight uppercase italic my-8 tracking-wider">
+    <section id="services" className="pt-14 pb-10 sm:pt-16 sm:pb-12 lg:pt-20 lg:pb-14">
+      <h2 className="font-display text-2xl sm:text-3xl lg:text-4xl text-center font-extrabold text-gray-900 leading-tight uppercase mb-10 sm:mb-12 px-4 tracking-wide">
         SERVICIOS
       </h2>
       <div className="max-w-6xl mx-auto px-4 sm:px-6">

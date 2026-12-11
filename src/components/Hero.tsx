@@ -3,7 +3,7 @@ import { FaInstagram, FaWhatsapp } from "react-icons/fa6";
 export function Hero() {
   return (
     <section
-      className="w-full bg-gradient-to-r from-indigo-800 via-blue-700 to-blue-600 text-white py-6 sm:py-8 md:py-12 lg:py-16"
+      className="w-full bg-gradient-to-r from-indigo-800 via-blue-700 to-blue-600 text-white pt-5 pb-6 sm:pt-6 sm:pb-8 md:pt-5 md:pb-12 lg:pt-6 lg:pb-14"
       id="home"
     >
       <div className="max-w-[1100px] mx-auto sm:flex sm:items-center sm:px-0 px-4 sm:gap-16">
