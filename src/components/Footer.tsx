@@ -39,7 +39,7 @@ export function Footer() {
             <p className="flex items-center justify-center sm:justify-start mt-2.5">
               <a
                 href="mailto:kbseguridadelectronica@gmail.com"
-                className="group footer-interactive inline-flex items-center gap-2 text-lg rounded-lg border border-transparent px-2 py-1 -mx-2 text-gray-100 opacity-95 hover:opacity-100 hover:-translate-y-1 hover:border-white/15 hover:shadow-[0_8px_20px_-8px_rgba(0,0,0,0.5)] hover:text-orange-300 active:scale-[0.97] focus:outline-none focus-visible:ring-2 focus-visible:ring-orange-400"
+                className="group footer-interactive inline-flex max-w-full items-center gap-2 text-[15px] sm:text-lg break-all sm:break-normal rounded-lg border border-transparent px-2 py-1 -mx-2 text-gray-100 opacity-95 hover:opacity-100 hover:-translate-y-1 hover:border-white/15 hover:shadow-[0_8px_20px_-8px_rgba(0,0,0,0.5)] hover:text-orange-300 active:scale-[0.97] focus:outline-none focus-visible:ring-2 focus-visible:ring-orange-400"
               >
                 <Mail
                   className="h-5 w-5 shrink-0 text-orange-400 transition-[transform,color] duration-200 group-hover:scale-110 group-hover:text-orange-300"

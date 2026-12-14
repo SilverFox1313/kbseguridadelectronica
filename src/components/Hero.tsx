@@ -22,7 +22,7 @@ export function Hero() {
             hogares, empresas y propiedades. Usamos tecnología avanzada y contamos con un equipo
             técnico especializado para garantizar tu seguridad.
           </p>
-          <div className="hero-stagger-actions flex gap-3">
+          <div className="hero-stagger-actions flex flex-wrap gap-3">
             <a
               href="https://wa.me/18098501333"
               target="_blank"

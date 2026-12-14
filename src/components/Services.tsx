@@ -79,8 +79,8 @@ export function Services() {
                     </article>
 
                     {/* Cara trasera */}
-                    <article className="flip-card-face flip-card-back overflow-hidden bg-white border border-blue-100 rounded-xl p-6 shadow-[0_14px_34px_rgba(30,58,138,0.14)] flex flex-col justify-start items-start text-left">
-                      <div className="space-y-3 text-slate-600 text-sm sm:text-[14.5px] leading-relaxed">
+                    <article className="flip-card-face flip-card-back overflow-hidden bg-white border border-blue-100 rounded-xl p-5 xl:p-6 shadow-[0_14px_34px_rgba(30,58,138,0.14)] flex flex-col justify-start items-start text-left">
+                      <div className="space-y-2.5 xl:space-y-3 text-slate-600 text-[13.5px] xl:text-[14.5px] leading-snug xl:leading-relaxed">
                         {service.desc.split("\n\n").map((paragraph) => (
                           <p key={paragraph}>{paragraph}</p>
                         ))}
