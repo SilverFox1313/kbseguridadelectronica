@@ -88,9 +88,51 @@ html {
   animation: heroVideoReveal 580ms cubic-bezier(0.22, 1, 0.36, 1) 260ms both;
 }
 
+@keyframes ctaSheenSweep {
+  0% {
+    opacity: 0;
+    transform: translate3d(-130%, 0, 0) skewX(-20deg);
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(380%, 0, 0) skewX(-20deg);
+  }
+}
+
+@keyframes whatsappIconPulse {
+  0%,
+  100% {
+    transform: scale3d(1, 1, 1);
+  }
+  50% {
+    transform: scale3d(1.12, 1.12, 1);
+  }
+}
+
+.cta-sheen {
+  opacity: 0;
+  transform: translate3d(-130%, 0, 0) skewX(-20deg);
+  will-change: transform, opacity;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .group:hover .cta-sheen {
+    animation: ctaSheenSweep 650ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+}
+
+.whatsapp-icon-pulse {
+  animation: whatsappIconPulse 2.8s ease-in-out infinite;
+  will-change: transform;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .mobile-nav-motion,
-  .scroll-reveal-base {
+  .scroll-reveal-base,
+  .nav-underline-motion {
     transition: none !important;
     opacity: 1 !important;
     transform: none !important;
@@ -101,8 +143,14 @@ html {
   .hero-stagger-title,
   .hero-stagger-copy,
   .hero-stagger-actions,
-  .hero-stagger-video {
+  .hero-stagger-video,
+  .whatsapp-icon-pulse {
     animation: none !important;
+  }
+
+  .group:hover .cta-sheen {
+    animation: none !important;
+    opacity: 0 !important;
   }
 }
 

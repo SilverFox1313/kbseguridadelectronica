@@ -27,18 +27,32 @@ export function Hero() {
               href="https://wa.me/18098501333"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 bg-gradient-to-r from-green-700 via-green-600 to-green-400 rounded-md text-white font-bold py-2 px-4 hover:scale-105 transition-transform duration-200 hover:shadow-[0_4px_20px_rgba(16,185,129,0.7)]"
+              className="group relative overflow-hidden inline-flex items-center gap-2 bg-gradient-to-r from-green-700 via-green-600 to-green-400 rounded-md text-white font-bold py-2 px-4 transition-all duration-200 hover:-translate-y-0.5 active:scale-[0.97] hover:shadow-[0_6px_22px_rgba(16,185,129,0.6)] focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300 focus-visible:ring-offset-2 focus-visible:ring-offset-blue-700"
             >
-              <FaWhatsapp className="h-6 w-6 shrink-0" aria-hidden="true" />
+              <span
+                aria-hidden="true"
+                className="cta-sheen pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-white/30 to-transparent"
+              />
+              <FaWhatsapp
+                className="whatsapp-icon-pulse h-6 w-6 shrink-0 transition-transform duration-200 group-hover:scale-110"
+                aria-hidden="true"
+              />
               <span>WhatsApp</span>
             </a>
             <a
               href="https://www.instagram.com/kbseguridadelectronica?utm_source=qr&igsh=Y2JuaTl4c3p0dWt6"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 bg-gradient-to-r from-pink-500 via-red-500 to-yellow-500 text-white font-semibold px-3 py-2 rounded-md shadow-lg transition-transform duration-300 hover:scale-105 hover:shadow-[0_4px_20px_rgba(255,115,0,0.7)]"
+              className="group relative overflow-hidden inline-flex items-center gap-2 bg-gradient-to-r from-pink-500 via-red-500 to-yellow-500 text-white font-semibold px-3 py-2 rounded-md shadow-lg transition-all duration-200 hover:-translate-y-0.5 active:scale-[0.97] hover:shadow-[0_6px_22px_rgba(249,115,22,0.55)] focus:outline-none focus-visible:ring-2 focus-visible:ring-orange-300 focus-visible:ring-offset-2 focus-visible:ring-offset-blue-600"
             >
-              <FaInstagram className="h-6 w-6 shrink-0" aria-hidden="true" />
+              <span
+                aria-hidden="true"
+                className="cta-sheen pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-white/30 to-transparent"
+              />
+              <FaInstagram
+                className="h-6 w-6 shrink-0 transition-transform duration-200 group-hover:scale-110"
+                aria-hidden="true"
+              />
               <span>+25k seguidores</span>
             </a>
           </div>

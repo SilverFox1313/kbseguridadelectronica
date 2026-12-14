@@ -38,12 +38,22 @@ export function MobileNav({ activeHash, onSelect }: MobileNavProps) {
                 href={item.href}
                 onClick={() => onSelect(item.href)}
                 aria-current={isActive ? "page" : undefined}
-                className={`flex items-center gap-2 text-base font-semibold transition-colors duration-300 hover:text-orange-300 ${
+                className={`group relative pb-1.5 flex items-center gap-2 text-base font-semibold transition-all duration-200 hover:text-orange-300 active:scale-[0.97] focus:outline-none focus-visible:ring-2 focus-visible:ring-orange-300 focus-visible:ring-offset-2 focus-visible:ring-offset-blue-700 rounded-sm ${
                   isActive ? "text-orange-300" : "text-white"
                 }`}
               >
-                <Icon className="h-5 w-5 shrink-0" strokeWidth={2} aria-hidden="true" />
+                <Icon
+                  className="h-5 w-5 shrink-0 transition-transform duration-200 group-hover:-translate-y-0.5"
+                  strokeWidth={2}
+                  aria-hidden="true"
+                />
                 <span>{item.label}</span>
+                <span
+                  aria-hidden="true"
+                  className={`nav-underline-motion pointer-events-none absolute inset-x-0 bottom-0 h-[2px] rounded-full bg-orange-300 origin-left transition-transform duration-300 ease-out ${
+                    isActive ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100"
+                  }`}
+                />
               </a>
             </li>
           );
