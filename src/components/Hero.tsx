@@ -8,7 +8,7 @@ export function Hero() {
     >
       <div className="max-w-[1100px] mx-auto sm:flex sm:items-center sm:px-0 px-4 sm:gap-16">
         <div className="sm:w-3/5 w-full">
-          <h1 className="font-display flex items-center gap-3 sm:gap-3.5 md:gap-4 lg:gap-5 w-full mb-5">
+          <h1 className="hero-stagger-title font-display flex items-center gap-3 sm:gap-3.5 md:gap-4 lg:gap-5 w-full mb-5">
             <span className="shrink-0 text-[clamp(3rem,15.2vw,4.65rem)] sm:text-[3.25rem] md:text-[4rem] lg:text-[4.85rem] font-black leading-[0.86] tracking-[0.04em] py-[0.04em] bg-gradient-to-br from-amber-300 via-orange-500 to-orange-600 bg-clip-text text-transparent">
               KB
             </span>{" "}
@@ -17,12 +17,12 @@ export function Hero() {
               <span>Electrónica</span>
             </span>
           </h1>
-          <p className="text-base sm:text-lg mb-6">
+          <p className="hero-stagger-copy text-base sm:text-lg mb-6">
             Ofrecemos instalación y mantenimiento de cercos eléctricos de alta calidad para proteger
             hogares, empresas y propiedades. Usamos tecnología avanzada y contamos con un equipo
             técnico especializado para garantizar tu seguridad.
           </p>
-          <div className="flex gap-3">
+          <div className="hero-stagger-actions flex gap-3">
             <a
               href="https://wa.me/18098501333"
               target="_blank"
@@ -43,7 +43,7 @@ export function Hero() {
             </a>
           </div>
         </div>
-        <div className="sm:w-2/5 w-full flex justify-end sm:mt-0 mt-8">
+        <div className="hero-stagger-video sm:w-2/5 w-full flex justify-end sm:mt-0 mt-8">
           <video
             src="/img/vid9.mp4"
             controls

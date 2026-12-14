@@ -1,12 +1,14 @@
-import { Fragment } from "react";
 import { services } from "../data/services";
+import { ScrollReveal } from "./ScrollReveal";
 
 export function Services() {
   return (
     <section id="services" className="pt-14 pb-10 sm:pt-16 sm:pb-12 lg:pt-20 lg:pb-14">
-      <h2 className="font-display text-2xl sm:text-3xl lg:text-4xl text-center font-extrabold text-gray-900 leading-tight uppercase mb-10 sm:mb-12 px-4 tracking-wide">
-        SERVICIOS
-      </h2>
+      <ScrollReveal>
+        <h2 className="font-display text-2xl sm:text-3xl lg:text-4xl text-center font-extrabold text-gray-900 leading-tight uppercase mb-10 sm:mb-12 px-4 tracking-wide">
+          SERVICIOS
+        </h2>
+      </ScrollReveal>
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
         <div className="services grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
           {services.map((service, index) => {
@@ -14,7 +16,7 @@ export function Services() {
             const numberLabel = String(index + 1).padStart(2, "0");
 
             return (
-              <Fragment key={service.title}>
+              <ScrollReveal key={service.title} delayMs={index * 100} className="w-full">
                 {/* Vista móvil (< 768px): tarjeta estática alineada a la izquierda */}
                 <article className="md:hidden relative overflow-hidden w-full max-w-[325px] mx-auto h-auto min-h-[345px] bg-white border border-slate-100 rounded-xl px-7 pt-7 pb-9 shadow-[0_10px_30px_rgba(0,0,0,0.06)] flex flex-col items-start text-left">
                   <div
@@ -86,7 +88,7 @@ export function Services() {
                     </article>
                   </div>
                 </div>
-              </Fragment>
+              </ScrollReveal>
             );
           })}
         </div>
