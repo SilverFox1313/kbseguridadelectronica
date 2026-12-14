@@ -10,9 +10,54 @@ html {
   filter: drop-shadow(0 -6px 14px rgba(15, 23, 42, 0.22));
 }
 
+.mobile-nav-motion {
+  transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+@keyframes mobileNavOrbPop {
+  0% {
+    transform: translateY(0) scale(1);
+  }
+  45% {
+    transform: translateY(-3px) scale(1.06);
+  }
+  100% {
+    transform: translateY(0) scale(1.02);
+  }
+}
+
+@keyframes mobileNavIconPop {
+  0% {
+    opacity: 0.45;
+    transform: scale(0.72) translateY(3px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.mobile-nav-orb-active {
+  transform: scale(1.02);
+}
+
+.mobile-nav-orb-pop {
+  animation: mobileNavOrbPop 380ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.mobile-nav-icon-pop {
+  animation: mobileNavIconPop 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .mobile-nav-motion {
     transition: none !important;
+  }
+
+  .mobile-nav-orb-pop,
+  .mobile-nav-icon-pop {
+    animation: none !important;
   }
 }
 

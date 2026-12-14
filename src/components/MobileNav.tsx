@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from "react";
 import { navItems } from "../data/navigation";
 
 interface MobileNavProps {
@@ -13,6 +14,16 @@ export function MobileNav({ activeHash, onSelect }: MobileNavProps) {
   const activeItem = navItems[activeIndex] ?? navItems[0];
   const ActiveIcon = activeItem.icon;
   const notchCenterPercent = (activeIndex + 0.5) * (100 / navItems.length);
+
+  const prevIndexRef = useRef<number>(activeIndex);
+  const [transitionCount, setTransitionCount] = useState(0);
+
+  useEffect(() => {
+    if (prevIndexRef.current !== activeIndex) {
+      prevIndexRef.current = activeIndex;
+      setTransitionCount((count) => count + 1);
+    }
+  }, [activeIndex]);
 
   return (
     <>
@@ -50,7 +61,7 @@ export function MobileNav({ activeHash, onSelect }: MobileNavProps) {
           className="mobile-nav-notch-shadow pointer-events-none absolute inset-x-0 top-0 bottom-0 overflow-hidden rounded-t-xl"
         >
           <div
-            className="mobile-nav-motion absolute top-0 left-6 right-6 h-16 transition-transform duration-300 ease-out"
+            className="mobile-nav-motion absolute top-0 left-6 right-6 h-16"
             style={{ transform: `translateX(${notchCenterPercent}%)` }}
           >
             <div
@@ -105,11 +116,20 @@ export function MobileNav({ activeHash, onSelect }: MobileNavProps) {
           className="pointer-events-none absolute -top-[36px] left-6 right-6 z-20"
         >
           <div
-            className="mobile-nav-motion flex w-1/4 justify-center transition-transform duration-300 ease-out"
+            className="mobile-nav-motion flex w-1/4 justify-center"
             style={{ transform: `translateX(${activeIndex * 100}%)` }}
           >
-            <span className="flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-br from-orange-400 via-orange-500 to-orange-600 shadow-[0_8px_20px_rgba(249,115,22,0.45)] ring-2 ring-white/25">
-              <ActiveIcon className="h-7 w-7 text-white" strokeWidth={2.2} aria-hidden="true" />
+            <span
+              key={transitionCount}
+              className={`mobile-nav-orb-active flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-br from-orange-400 via-orange-500 to-orange-600 shadow-[0_8px_20px_rgba(249,115,22,0.45)] ring-2 ring-white/25 transition-all duration-300 ${
+                transitionCount > 0 ? "mobile-nav-orb-pop" : ""
+              }`}
+            >
+              <ActiveIcon
+                className={`h-7 w-7 text-white ${transitionCount > 0 ? "mobile-nav-icon-pop" : ""}`}
+                strokeWidth={2.2}
+                aria-hidden="true"
+              />
             </span>
           </div>
         </div>
@@ -126,22 +146,25 @@ export function MobileNav({ activeHash, onSelect }: MobileNavProps) {
                   onClick={() => onSelect(item.href)}
                   aria-label={item.label}
                   aria-current={isActive ? "page" : undefined}
-                  className="flex h-full w-full flex-col items-center justify-center gap-1 text-center focus:outline-none focus-visible:ring-2 focus-visible:ring-orange-300 rounded-t-xl"
+                  className="flex h-full w-full flex-col items-center justify-center gap-1 text-center transition-transform duration-150 active:scale-90 focus:outline-none focus-visible:ring-2 focus-visible:ring-orange-300 rounded-t-xl"
                 >
-                  {isActive ? (
-                    <span className="sr-only">{item.label}</span>
-                  ) : (
-                    <>
-                      <Icon
-                        className="h-5 w-5 text-blue-100/90 transition-transform duration-200"
-                        strokeWidth={2}
-                        aria-hidden="true"
-                      />
-                      <span className="text-[10px] font-medium leading-none text-blue-100/90">
-                        {item.mobileLabel}
-                      </span>
-                    </>
-                  )}
+                  <span className="sr-only">{item.label}</span>
+                  <span
+                    aria-hidden="true"
+                    className={`flex flex-col items-center justify-center gap-1 transition-all duration-200 ${
+                      isActive
+                        ? "opacity-0 scale-75 translate-y-1 pointer-events-none"
+                        : "opacity-100 scale-100 translate-y-0 delay-75"
+                    }`}
+                  >
+                    <Icon
+                      className="h-5 w-5 text-blue-100/90 transition-colors duration-200"
+                      strokeWidth={2}
+                    />
+                    <span className="text-[10px] font-medium leading-none text-blue-100/90 transition-colors duration-200">
+                      {item.mobileLabel}
+                    </span>
+                  </span>
                 </a>
               </li>
             );
