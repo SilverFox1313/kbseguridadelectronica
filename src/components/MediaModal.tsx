@@ -112,7 +112,7 @@ export function MediaModal({ items, currentIndex, onClose, onNavigate }: MediaMo
         type="button"
         aria-label="Cerrar"
         onClick={handleClose}
-        className="absolute top-4 right-6 inline-flex h-10 w-10 items-center justify-center rounded-full bg-black/50 text-white cursor-pointer border-0 transition-colors hover:bg-orange-500 focus:outline-none focus:ring-2 focus:ring-orange-400"
+        className="absolute top-4 right-6 inline-flex h-10 w-10 items-center justify-center rounded-full bg-black/50 text-white cursor-pointer border-0 transition-all duration-200 hover:bg-orange-500 hover:scale-105 active:scale-95 focus:outline-none focus:ring-2 focus:ring-orange-400"
       >
         <X className="h-6 w-6" strokeWidth={2.2} aria-hidden="true" />
       </button>
@@ -125,7 +125,7 @@ export function MediaModal({ items, currentIndex, onClose, onNavigate }: MediaMo
           controls
           autoPlay
           playsInline
-          className="max-w-full max-h-full rounded shadow-lg"
+          className="modal-reveal max-w-full max-h-full rounded shadow-lg"
         />
       ) : (
         <img
@@ -133,7 +133,7 @@ export function MediaModal({ items, currentIndex, onClose, onNavigate }: MediaMo
           id="modalImage"
           src={currentItem.src}
           alt={currentItem.alt}
-          className="max-w-full max-h-full rounded shadow-lg"
+          className="modal-reveal max-w-full max-h-full rounded shadow-lg"
         />
       )}
     </div>

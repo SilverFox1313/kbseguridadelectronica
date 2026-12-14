@@ -132,7 +132,8 @@ html {
 @media (prefers-reduced-motion: reduce) {
   .mobile-nav-motion,
   .scroll-reveal-base,
-  .nav-underline-motion {
+  .nav-underline-motion,
+  .carousel-card-motion {
     transition: none !important;
     opacity: 1 !important;
     transform: none !important;
@@ -144,7 +145,8 @@ html {
   .hero-stagger-copy,
   .hero-stagger-actions,
   .hero-stagger-video,
-  .whatsapp-icon-pulse {
+  .whatsapp-icon-pulse,
+  .modal-reveal {
     animation: none !important;
   }
 
@@ -152,6 +154,28 @@ html {
     animation: none !important;
     opacity: 0 !important;
   }
+}
+
+.carousel-card-motion {
+  transition:
+    transform 460ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 420ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform, opacity;
+}
+
+@keyframes modalContentReveal {
+  0% {
+    opacity: 0;
+    transform: scale3d(0.96, 0.96, 1);
+  }
+  100% {
+    opacity: 1;
+    transform: scale3d(1, 1, 1);
+  }
+}
+
+.modal-reveal {
+  animation: modalContentReveal 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .scroll-reveal-base {
