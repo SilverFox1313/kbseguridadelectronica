@@ -47,24 +47,37 @@ export function Services() {
                   </div>
                 </article>
 
-                {/* Vista escritorio (md+): tarjeta vertical con flip en hover */}
-                <div className="hidden md:block flip-card-group flip-card-perspective w-full max-w-[310px] mx-auto lg:max-w-none h-[335px]">
-                  <div
+                {/* Vista escritorio (md+): expansión fluida del círculo azul y contenido blanco de alto contraste */}
+                <div className="hidden md:block w-full max-w-[310px] mx-auto lg:max-w-none">
+                  <article
                     tabIndex={0}
+                    onMouseLeave={(event) => {
+                      if (document.activeElement === event.currentTarget) {
+                        event.currentTarget.blur();
+                      }
+                    }}
                     aria-label={`${service.title}: ${service.desc.replace(/\n\n/g, " ")}`}
-                    className="flip-card-inner rounded-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
+                    className="service-desktop-card group relative overflow-hidden h-[335px] bg-white border border-slate-100 rounded-xl p-6 sm:p-7 shadow-[0_10px_30px_rgba(0,0,0,0.06)] flex flex-col items-center justify-center text-center focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
                   >
-                    {/* Cara frontal */}
-                    <article className="flip-card-face overflow-hidden bg-white border border-slate-100 rounded-xl p-6 sm:p-7 shadow-[0_10px_30px_rgba(0,0,0,0.06)] flex flex-col items-center justify-center text-center">
-                      <div
-                        className="absolute -top-6 -right-6 w-24 h-24 rounded-full bg-gradient-to-br from-blue-600 to-indigo-700 flex items-end justify-start pl-6 pb-6 pointer-events-none select-none"
-                        aria-hidden="true"
-                      >
-                        <span className="text-white font-semibold text-lg leading-none tracking-wide tabular-nums">
-                          {numberLabel}
-                        </span>
-                      </div>
+                    {/* Círculo azul degradado que se expande en GPU hasta cubrir toda la tarjeta */}
+                    <div
+                      className="service-corner-fill absolute -top-6 -right-6 z-10 w-24 h-24 rounded-full bg-gradient-to-br from-blue-600 via-blue-700 to-indigo-800 pointer-events-none select-none"
+                      aria-hidden="true"
+                    />
 
+                    {/* Número de servicio independiente que se transforma suavemente en badge superior derecho */}
+                    <div
+                      className="service-corner-number absolute top-[26px] right-[16px] z-30 inline-flex items-center justify-center px-2.5 py-1 pointer-events-none select-none"
+                      aria-hidden="true"
+                    >
+                      <span className="service-corner-pill-bg absolute inset-0 rounded-full bg-white/15 border border-white/25" />
+                      <span className="relative text-white font-semibold text-lg leading-none tracking-wide tabular-nums">
+                        {numberLabel}
+                      </span>
+                    </div>
+
+                    {/* Estado en reposo: icono y título centrados */}
+                    <div className="service-front-content relative z-0 flex flex-col items-center justify-center text-center">
                       <div className="mb-5">
                         <Icon
                           className="h-12 w-12 text-blue-600"
@@ -76,17 +89,20 @@ export function Services() {
                       <h3 className="text-slate-900 font-bold text-lg xl:text-xl leading-snug">
                         {service.title}
                       </h3>
-                    </article>
+                    </div>
 
-                    {/* Cara trasera */}
-                    <article className="flip-card-face flip-card-back overflow-hidden bg-white border border-blue-100 rounded-xl p-5 xl:p-6 shadow-[0_14px_34px_rgba(30,58,138,0.14)] flex flex-col justify-start items-start text-left">
-                      <div className="space-y-2.5 xl:space-y-3 text-slate-600 text-[13.5px] xl:text-[14.5px] leading-snug xl:leading-relaxed">
+                    {/* Estado expandido: contenido blanco de alto contraste sobre el degradado azul */}
+                    <div className="service-detail-content pointer-events-none absolute inset-0 z-20 flex flex-col justify-start items-start text-left p-5 xl:p-6">
+                      <h4 className="min-h-[42px] flex items-center pr-14 text-white font-semibold text-sm xl:text-[15px] leading-snug mb-2">
+                        {service.title}
+                      </h4>
+                      <div className="space-y-2 xl:space-y-2.5 text-blue-50 font-normal text-sm xl:text-[14.5px] leading-snug xl:leading-relaxed">
                         {service.desc.split("\n\n").map((paragraph) => (
                           <p key={paragraph}>{paragraph}</p>
                         ))}
                       </div>
-                    </article>
-                  </div>
+                    </div>
+                  </article>
                 </div>
               </ScrollReveal>
             );

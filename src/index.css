@@ -145,8 +145,25 @@ html {
     transform: none !important;
   }
 
-  .flip-card-inner {
+  .service-desktop-card,
+  .service-corner-fill,
+  .service-front-content,
+  .service-detail-content,
+  .service-corner-number,
+  .service-corner-pill-bg {
     transition: none !important;
+    transition-delay: 0ms !important;
+  }
+
+  .service-desktop-card:hover,
+  .service-desktop-card:focus-visible,
+  .service-desktop-card:hover .service-front-content,
+  .service-desktop-card:focus-visible .service-front-content,
+  .service-desktop-card:hover .service-detail-content,
+  .service-desktop-card:focus-visible .service-detail-content,
+  .service-desktop-card:hover .service-corner-number,
+  .service-desktop-card:focus-visible .service-corner-number {
+    transform: none !important;
   }
 
   .mobile-nav-orb-pop,
@@ -249,52 +266,143 @@ html {
   transition:
     opacity 500ms cubic-bezier(0.22, 1, 0.36, 1),
     transform 500ms cubic-bezier(0.22, 1, 0.36, 1);
-  will-change: opacity, transform;
 }
 
 .scroll-reveal-hidden {
   opacity: 0;
   transform: translate3d(0, 20px, 0);
+  will-change: opacity, transform;
 }
 
 .scroll-reveal-visible {
   opacity: 1;
-  transform: translate3d(0, 0, 0);
-}
-
-.flip-card-perspective {
-  perspective: 1100px;
-}
-
-.flip-card-inner {
-  position: relative;
-  width: 100%;
-  height: 100%;
-  transform-style: preserve-3d;
-  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  transform: none;
+  will-change: auto;
 }
 
 @media (min-width: 768px) {
-  .flip-card-group:focus-within .flip-card-inner {
-    transform: rotateY(180deg);
+  .service-desktop-card {
+    transform: translateY(0);
+    transition:
+      transform 420ms cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 420ms cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 420ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .service-corner-fill {
+    transform: scale3d(1, 1, 1);
+    transform-origin: center center;
+    transition: transform 500ms cubic-bezier(0.22, 1, 0.36, 1) 40ms;
+    will-change: transform;
+  }
+
+  .service-front-content {
+    opacity: 1;
+    transform: translateY(0);
+    transition:
+      opacity 280ms cubic-bezier(0.22, 1, 0.36, 1) 140ms,
+      transform 320ms cubic-bezier(0.22, 1, 0.36, 1) 140ms;
+  }
+
+  .service-detail-content {
+    opacity: 0;
+    transform: translateY(8px);
+    transition:
+      opacity 180ms cubic-bezier(0.4, 0, 0.2, 1) 0ms,
+      transform 240ms cubic-bezier(0.4, 0, 0.2, 1) 0ms;
+  }
+
+  .service-corner-number {
+    transform: translateY(0);
+    transition: transform 460ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .service-corner-pill-bg {
+    opacity: 0;
+    transition: opacity 240ms cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .service-desktop-card:focus-visible {
+    transform: translateY(-4px);
+    border-color: #93c5fd;
+    box-shadow: 0 18px 38px rgba(30, 58, 138, 0.22);
+    transition:
+      transform 350ms cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 350ms cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 350ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .service-desktop-card:focus-visible .service-corner-fill {
+    transform: scale3d(9.5, 9.5, 1);
+    transition: transform 500ms cubic-bezier(0.22, 1, 0.36, 1) 0ms;
+  }
+
+  .service-desktop-card:focus-visible .service-front-content {
+    opacity: 0;
+    transform: translateY(-8px);
+    transition:
+      opacity 180ms cubic-bezier(0.4, 0, 0.2, 1) 0ms,
+      transform 240ms cubic-bezier(0.4, 0, 0.2, 1) 0ms;
+  }
+
+  .service-desktop-card:focus-visible .service-detail-content {
+    opacity: 1;
+    transform: translateY(0);
+    transition:
+      opacity 300ms cubic-bezier(0.22, 1, 0.36, 1) 90ms,
+      transform 360ms cubic-bezier(0.22, 1, 0.36, 1) 70ms;
+  }
+
+  .service-desktop-card:focus-visible .service-corner-number {
+    transform: translateY(-8px);
+    transition: transform 380ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .service-desktop-card:focus-visible .service-corner-pill-bg {
+    opacity: 1;
+    transition: opacity 280ms cubic-bezier(0.22, 1, 0.36, 1) 100ms;
   }
 }
 
 @media (min-width: 768px) and (hover: hover) and (pointer: fine) {
-  .flip-card-group:hover .flip-card-inner {
-    transform: rotateY(180deg);
+  .service-desktop-card:hover {
+    transform: translateY(-4px);
+    border-color: #93c5fd;
+    box-shadow: 0 18px 38px rgba(30, 58, 138, 0.22);
+    transition:
+      transform 350ms cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 350ms cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 350ms cubic-bezier(0.22, 1, 0.36, 1);
   }
-}
 
-.flip-card-face {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  -webkit-backface-visibility: hidden;
-  backface-visibility: hidden;
-}
+  .service-desktop-card:hover .service-corner-fill {
+    transform: scale3d(9.5, 9.5, 1);
+    transition: transform 500ms cubic-bezier(0.22, 1, 0.36, 1) 0ms;
+  }
 
-.flip-card-back {
-  transform: rotateY(180deg);
+  .service-desktop-card:hover .service-front-content {
+    opacity: 0;
+    transform: translateY(-8px);
+    transition:
+      opacity 180ms cubic-bezier(0.4, 0, 0.2, 1) 0ms,
+      transform 240ms cubic-bezier(0.4, 0, 0.2, 1) 0ms;
+  }
+
+  .service-desktop-card:hover .service-detail-content {
+    opacity: 1;
+    transform: translateY(0);
+    transition:
+      opacity 300ms cubic-bezier(0.22, 1, 0.36, 1) 90ms,
+      transform 360ms cubic-bezier(0.22, 1, 0.36, 1) 70ms;
+  }
+
+  .service-desktop-card:hover .service-corner-number {
+    transform: translateY(-8px);
+    transition: transform 380ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .service-desktop-card:hover .service-corner-pill-bg {
+    opacity: 1;
+    transition: opacity 280ms cubic-bezier(0.22, 1, 0.36, 1) 100ms;
+  }
 }
